@@ -3,7 +3,7 @@
 <div align="center">
 
 <a href="https://modrinth.com/mod/motioncraft-a">
-  <img src="https://cdn.modrinth.com/data/YOUR_PROJECT_ID/icon.png" alt="MotionCraft Logo" width="160">
+  <img src="https://cdn.modrinth.com/data/fDZ3JHQU/afd275734cb0bab3e56f6080a9f3c2037c1c7a8b_96.webp" alt="MotionCraft Logo" width="160">
 </a>
 
 **Client-side mod for Minecraft Java (Fabric)** that adds contextual animations to the player: movement, combat, tools, emotes, and environmental reactions.
