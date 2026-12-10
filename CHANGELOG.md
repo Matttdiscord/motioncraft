@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0-Animations — 2026-12-10
+
+- Animaciones personalizadas por JSON en `config/motioncraft/animations/`.
+- Se pueden sobrescribir o añadir clips, y otros mods pueden registrarlos en runtime.
+- Comandos `/motioncraft reload` y `/motioncraft play <id>`.
+
 ## 1.3.0 — 2026-12-09
 
 - Compatible con Minecraft 26.1, 26.2, 26.3 y 26.4.
