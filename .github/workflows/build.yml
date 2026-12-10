@@ -12,6 +12,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: '26.3'
+            dir: '.'
+          - name: '26.1'
+            dir: 'versions/26.1'
+          - name: '26.2'
+            dir: 'versions/26.2'
+          - name: '26.4'
+            dir: 'versions/26.4'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,12 +41,12 @@ jobs:
       - name: Permisos del wrapper
         run: chmod +x gradlew
 
-      - name: Compilar y probar
-        run: ./gradlew build --no-daemon --stacktrace
+      - name: Compilar y probar (${{ matrix.name }})
+        run: ./gradlew -p "${{ matrix.dir }}" build --no-daemon --stacktrace
 
       - name: Publicar artefactos
         uses: actions/upload-artifact@v4
         with:
-          name: motioncraft-jar
-          path: build/libs/*.jar
+          name: motioncraft-jar-${{ matrix.name }}
+          path: ${{ matrix.dir }}/build/libs/*.jar
           if-no-files-found: error

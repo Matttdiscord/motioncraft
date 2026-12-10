@@ -2,6 +2,7 @@
 
 ## 1.3.0 — 2026-12-09
 
+- Compatible con Minecraft 26.1, 26.2, 26.3 y 26.4.
 - Nuevas animaciones de hambre (`hunger_pang`), estados de poción (náuseas, veneno, debilidad), aterrizaje de maza y apertura de contenedores.
 - Saludo con el brazo por encima de la cabeza, celebración en V y aplausos con las palmas juntas.
 - Rueda de emotes con iconos en lugar de etiquetas y selección más fiable con G.

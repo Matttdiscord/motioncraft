@@ -30,12 +30,16 @@ jobs:
         run: chmod +x gradlew
 
       - name: Compilar y probar
-        run: ./gradlew build --no-daemon --stacktrace
+        run: |
+          ./gradlew build --no-daemon --stacktrace
+          for dir in versions/*/; do
+            ./gradlew -p "$dir" build --no-daemon --stacktrace
+          done
 
       - name: Crear la release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" build/libs/*.jar \
+          gh release create "$GITHUB_REF_NAME" build/libs/*.jar versions/*/build/libs/*.jar \
             --title "MotionCraft ${GITHUB_REF_NAME#v}" \
             --generate-notes

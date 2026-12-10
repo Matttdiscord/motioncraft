@@ -44,11 +44,16 @@ Settings are saved in `config/motioncraft.json` and can be edited in-game using 
 
 ## Build
 
+The main source targets Minecraft 26.3. Builds for the other supported versions live in `versions/`:
+
 ```bash
 ./gradlew build
+./gradlew -p versions/26.1 build
+./gradlew -p versions/26.2 build
+./gradlew -p versions/26.4 build
 ```
 
-The jar is generated in `build/libs/`.
+Each jar is generated in the matching `build/libs/` directory.
 
 ## License
 
