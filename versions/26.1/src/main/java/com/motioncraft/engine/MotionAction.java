@@ -1,0 +1,82 @@
+package com.motioncraft.engine;
+
+public enum MotionAction {
+	NONE,
+
+	ATTACK,
+
+	ATTACK_CRIT,
+
+	ATTACK_SWEEP,
+
+	MINE,
+
+	PLACE,
+
+	INTERACT,
+
+	OPEN_CONTAINER,
+
+	EAT,
+
+	DRINK,
+
+	BLOCK,
+
+	BOW,
+
+	BOW_SHOOT,
+
+	CROSSBOW_CHARGE,
+
+	CROSSBOW_SHOOT,
+
+	TRIDENT_CHARGE,
+
+	TRIDENT_THROW,
+
+	TRIDENT_SPIN,
+
+	SPYGLASS,
+
+	TOOT_HORN,
+
+	BRUSH,
+
+	FISHING_CAST,
+
+	FISHING_REEL,
+
+	BUCKET,
+
+	THROW,
+
+	FIREWORK,
+
+	LEASH,
+
+	BUNDLE,
+
+	SPEAR,
+
+	SPEAR_THRUST,
+
+	MACE_SMASH;
+
+	public boolean hold() {
+		return switch (this) {
+			case MINE, EAT, DRINK, BLOCK, BOW, CROSSBOW_CHARGE, TRIDENT_CHARGE, TRIDENT_SPIN,
+					SPYGLASS, TOOT_HORN, BRUSH, FISHING_REEL, BUNDLE, SPEAR -> true;
+			default -> false;
+		};
+	}
+
+	public boolean oneShot() {
+		return switch (this) {
+			case ATTACK, PLACE, INTERACT, OPEN_CONTAINER, BOW_SHOOT, CROSSBOW_SHOOT, TRIDENT_THROW,
+					FISHING_CAST, BUCKET, THROW, FIREWORK, LEASH, SPEAR_THRUST, MACE_SMASH,
+					ATTACK_CRIT, ATTACK_SWEEP -> true;
+			default -> false;
+		};
+	}
+}

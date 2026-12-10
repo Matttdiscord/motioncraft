@@ -1,0 +1,26 @@
+package com.motioncraft.engine;
+
+public enum ToolKind {
+	NONE,
+	SWORD,
+	AXE,
+	PICKAXE,
+	SHOVEL,
+	HOE,
+	MACE,
+	BOW,
+	CROSSBOW,
+	TRIDENT,
+	SPEAR,
+	SHIELD,
+	SPYGLASS,
+	BRUSH,
+	FISHING_ROD,
+	GOAT_HORN,
+	TORCH,
+	MAP,
+	COMPASS,
+	CLOCK,
+	SHEARS,
+	FLINT_AND_STEEL
+}
