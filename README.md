@@ -1,44 +1,41 @@
 # MotionCraft
 
-Mod de cliente para Minecraft Java (Fabric) que añade animaciones contextuales al jugador: movimiento, combate, herramientas, emotes y reacciones al entorno.
+Client-side mod for Minecraft Java (Fabric) that adds contextual animations to the player: movement, combat, tools, emotes, and environmental reactions.
 
-## Requisitos
-
-- Minecraft 26.3
-- Fabric Loader 0.20.1 o superior
+## Requirements
+- Fabric Loader 0.20.1 or higher
 - Fabric API
 - Java 25
 
-## Instalación
+## Installation
 
-1. Instala Fabric Loader para Minecraft 26.3.
-2. Coloca `motioncraft-1.3.0+26.3.jar` y Fabric API en la carpeta `mods` de tu instalación.
-3. Inicia el juego con el perfil de Fabric.
+1. Install Fabric Loader for Minecraft 26.3.
+2. Place `motioncraft-1.3.0+26.3.jar` and Fabric API in the `mods` folder of your installation.
+3. Launch the game using the Fabric profile.
 
-El mod funciona en el cliente. Si el servidor también lo tiene instalado, los emotes se comparten con los jugadores cercanos; en un servidor vanilla se reproducen solo en local.
+The mod works on the client. If the server also has it installed, emotes are shared with nearby players; on a vanilla server, they are played locally only.
 
-## Controles
+## Controls
 
-| Tecla | Acción |
+| Key | Action |
 | --- | --- |
-| `M` | Abrir la configuración |
-| `G` | Abrir la rueda de emotes |
-| `F9` | Mostrar u ocultar el HUD de depuración |
+| `M` | Open settings |
+| `G` | Open the emote wheel |
+| `F9` | Show or hide the debug HUD |
 
-Las teclas se pueden cambiar en Opciones → Controles.
+Keys can be changed in Options → Controls.
 
-## Configuración
+## Configuration
 
-Los ajustes se guardan en `config/motioncraft.json` y se pueden editar desde el juego con `M`. La configuración del servidor, si se usa, está en `config/motioncraft-server.json`.
+Settings are saved in `config/motioncraft.json` and can be edited in-game using `M`. The server configuration, if used, is located in `config/motioncraft-server.json`.
 
-## Compilar
+## Build
 
 ```bash
 ./gradlew build
 ```
 
-El jar se genera en `build/libs/`.
+The jar is generated in `build/libs/`.
 
-## Licencia
-
-MIT. Consulta `LICENSE`.
+## License
+MIT. See `LICENSE`.
