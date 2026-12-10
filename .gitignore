@@ -1,11 +1,11 @@
-.gradle/
-build/
-!gradle/wrapper/gradle-wrapper.jar
+/.gradle/
+/build/
+!/gradle/wrapper/gradle-wrapper.jar
 
-run/
-config/
-logs/
-crash-reports/
+/run/
+/config/
+/logs/
+/crash-reports/
 *.log
 
 .idea/
@@ -16,8 +16,8 @@ crash-reports/
 .settings/
 .classpath
 .project
-bin/
-out/
+/bin/
+/out/
 
 .DS_Store
 Thumbs.db
