@@ -69,7 +69,7 @@ public final class MotionEngine {
 	private static final float MAX_VARIATION = 0.10f;
 	private static final float WEATHER_HUNCH_SECONDS = 0.35f;
 
-	private final Map<String, AnimationClip> clips;
+	private Map<String, AnimationClip> clips;
 
 	private MotionState previousState;
 	private String currentClipId;
@@ -125,6 +125,20 @@ public final class MotionEngine {
 
 	public MotionEngine(Map<String, AnimationClip> clips) {
 		this.clips = Map.copyOf(Objects.requireNonNull(clips, "clips"));
+	}
+
+	public void reload(Map<String, AnimationClip> clips) {
+		this.clips = Map.copyOf(Objects.requireNonNull(clips, "clips"));
+		reset();
+	}
+
+	public boolean playOnce(String id, MotionSettings settings) {
+		Objects.requireNonNull(settings, "settings");
+		if (id == null || !clips.containsKey(id)) {
+			return false;
+		}
+		triggerOneShot(id, 1.0f, settings, false);
+		return id.equals(oneShotClipId);
 	}
 
 	public void update(MotionState state, MotionSettings settings, double deltaSeconds) {

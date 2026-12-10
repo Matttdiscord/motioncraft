@@ -11,6 +11,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.motioncraft.MotionCraft;
 import com.motioncraft.client.config.MotionConfigScreen;
+import com.motioncraft.client.command.MotionCommands;
 import com.motioncraft.client.emote.EmoteWheelScreen;
 import com.motioncraft.client.motion.ContainerBlocks;
 import com.motioncraft.client.motion.MotionDebugSnapshot;
@@ -18,11 +19,14 @@ import com.motioncraft.client.motion.PlayerMotion;
 import com.motioncraft.client.motion.ToolResolver;
 import com.motioncraft.client.render.FirstPersonPose;
 import com.motioncraft.client.render.MotionDebugHud;
+import com.motioncraft.config.CustomAnimations;
 import com.motioncraft.config.MotionConfig;
 import com.motioncraft.config.MotionConfigIO;
+import com.motioncraft.engine.AnimationClip;
 import com.motioncraft.engine.Emote;
 import com.motioncraft.engine.MotionAction;
 import com.motioncraft.engine.MotionCategory;
+import com.motioncraft.engine.MotionClipRegistry;
 import com.motioncraft.engine.MotionClips;
 import com.motioncraft.engine.MotionSettings;
 import com.motioncraft.engine.ToolKind;
@@ -69,6 +73,7 @@ public final class MotionCraftClient implements ClientModInitializer {
 	private MotionConfig config;
 	private MotionSettings settings;
 	private Path configPath;
+	private Path animationsPath;
 	private KeyMapping openConfigKey;
 	private KeyMapping emoteKey;
 	private KeyMapping debugKey;
@@ -81,6 +86,12 @@ public final class MotionCraftClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		instance = this;
 		configPath = FabricLoader.getInstance().getConfigDir().resolve("motioncraft.json");
+		animationsPath = FabricLoader.getInstance().getConfigDir()
+				.resolve("motioncraft")
+				.resolve("animations");
+		MotionClipRegistry registry = MotionClipRegistry.shared();
+		registry.clear();
+		int custom = CustomAnimations.load(animationsPath, registry);
 		config = MotionConfigIO.loadOrCreate(configPath);
 		settings = config.toSettings();
 
@@ -104,11 +115,13 @@ public final class MotionCraftClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(this::onEndClientTick);
 		registerInteractionEvents();
 		MotionDebugHud.register();
+		MotionCommands.register();
 
 		ClientPlayNetworking.registerGlobalReceiver(EmotePayload.TYPE, (payload, context) ->
 				context.client().execute(() -> applyRemoteEmote(payload)));
 
-		MotionCraft.LOGGER.info("MotionCraft listo: {} animaciones contextuales", MotionClips.ids().size());
+		MotionCraft.LOGGER.info("MotionCraft listo: {} animaciones contextuales ({} personalizadas)",
+				registry.resolve().size(), custom);
 	}
 
 	private void registerInteractionEvents() {
@@ -219,6 +232,27 @@ public final class MotionCraftClient implements ClientModInitializer {
 
 	public static MotionCraftClient get() {
 		return instance;
+	}
+
+	public boolean playClip(String id) {
+		boolean played = false;
+		for (PlayerMotion motion : motions.values()) {
+			played |= motion.playClip(id, settings);
+		}
+		return played;
+	}
+
+	public int reloadAnimations() {
+		MotionClipRegistry registry = MotionClipRegistry.shared();
+		registry.clear();
+		int custom = CustomAnimations.load(animationsPath, registry);
+		Map<String, AnimationClip> clips = registry.resolve();
+		for (PlayerMotion motion : motions.values()) {
+			motion.reloadClips(clips);
+		}
+		config.normalize();
+		settings = config.toSettings();
+		return custom;
 	}
 
 	public MotionConfig config() {

@@ -1,14 +1,17 @@
 package com.motioncraft.client.motion;
 
 import com.motioncraft.client.render.PoseApplier;
+import com.motioncraft.engine.AnimationClip;
 import com.motioncraft.engine.Emote;
 import com.motioncraft.engine.MotionAction;
-import com.motioncraft.engine.MotionClips;
+import com.motioncraft.engine.MotionClipRegistry;
 import com.motioncraft.engine.MotionEngine;
 import com.motioncraft.engine.MotionSettings;
 import com.motioncraft.engine.MotionState;
 import com.motioncraft.engine.Pose;
 import com.motioncraft.engine.ToolKind;
+
+import java.util.Map;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.player.PlayerModel;
@@ -25,7 +28,7 @@ public final class PlayerMotion {
 	private static final double NANOS_PER_SECOND = 1_000_000_000.0;
 	private static final double LOD_INTERVAL_SECONDS = 1.0 / 30.0;
 
-	private final MotionEngine engine = new MotionEngine(MotionClips.defaults());
+	private final MotionEngine engine = new MotionEngine(MotionClipRegistry.shared().resolve());
 	private final ActionRecorder recorder = new ActionRecorder();
 	private final EmoteRecorder emoteRecorder = new EmoteRecorder();
 
@@ -49,6 +52,14 @@ public final class PlayerMotion {
 	private boolean environmentPoisoned;
 	private boolean environmentWeak;
 	private Pose pose = Pose.ZERO;
+
+	public boolean playClip(String id, MotionSettings settings) {
+		return engine.playOnce(id, settings);
+	}
+
+	public void reloadClips(Map<String, AnimationClip> clips) {
+		engine.reload(clips);
+	}
 
 	public void updateAndApply(Player player, PlayerModel model, MotionSettings settings, boolean lod,
 			float walkPhase, float gaitAmount) {

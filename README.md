@@ -42,6 +42,28 @@ Keys can be changed in Options → Controls.
 
 Settings are saved in `config/motioncraft.json` and can be edited in-game using `M`. The server configuration, if used, is located in `config/motioncraft-server.json`.
 
+## Custom animations
+
+Any clip can be overridden or added with JSON files in `config/motioncraft/animations/`. Each file holds one clip, a list of clips, or an object with a `clips` list:
+
+```json
+{
+  "id": "custom_wave",
+  "category": "interaction",
+  "duration": 1.0,
+  "loop": false,
+  "keyframes": [
+    { "time": 0.0, "bones": { "right_arm": { "pitch": 0 } } },
+    { "time": 0.5, "easing": "sine_in_out", "bones": { "right_arm": { "pitch": -90 } } },
+    { "time": 1.0, "bones": { "right_arm": { "pitch": 0 } } }
+  ]
+}
+```
+
+Bones: `head`, `body`, `right_arm`, `left_arm`, `right_leg`, `left_leg`. Easing: `linear`, `sine_in_out`, `quad_in_out`, `cubic_in_out`. Each keyframe accepts an optional `offset` (`x`, `y`, `z`) and clips accept an optional `configId` to share a toggle.
+
+Reload with `/motioncraft reload` and play any clip with `/motioncraft play <id>`. Other mods can register clips at runtime with `MotionClipRegistry.shared().register(clip)`.
+
 ## Build
 
 The main source targets Minecraft 26.3. Builds for the other supported versions live in `versions/`:

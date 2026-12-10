@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 
 import com.motioncraft.engine.Emote;
 import com.motioncraft.engine.MotionCategory;
+import com.motioncraft.engine.MotionClipRegistry;
 import com.motioncraft.engine.MotionClips;
 import com.motioncraft.engine.MotionSettings;
 
@@ -43,6 +44,9 @@ public final class MotionConfig {
 		for (String id : MotionClips.configIds()) {
 			config.animations.put(id, true);
 		}
+		for (String id : MotionClipRegistry.shared().configIds()) {
+			config.animations.put(id, true);
+		}
 		for (MotionCategory category : MotionCategory.values()) {
 			config.categories.put(category.key(), true);
 		}
@@ -61,6 +65,9 @@ public final class MotionConfig {
 			animations = new LinkedHashMap<>();
 		}
 		for (String id : MotionClips.configIds()) {
+			animations.putIfAbsent(id, true);
+		}
+		for (String id : MotionClipRegistry.shared().configIds()) {
 			animations.putIfAbsent(id, true);
 		}
 
